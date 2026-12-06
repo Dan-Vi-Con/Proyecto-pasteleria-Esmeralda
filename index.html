@@ -5,25 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pastelería Esmeralda - Sistema de Gestión de Insumos</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="imagenes.js"></script>
+    <script src="script.js"></script>
 </head>
 <body>
 
     <aside class="sidebar">
         <div class="sidebar-header">
-            <h2>Pastelería Esmeralda</h2>
+            <a class="marca" href="index.html">
+                <img src="Logo dulce de pastel y cupcake.png" alt="Logo de Pastelería Esmeralda">
+                <h2>Pastelería Esmeralda</h2>
+            </a>
         </div>
         <nav class="sidebar-nav">
             <ul>
                 <li class="has-submenu">
                     <a href="index.html">Inicio</a>
                     <ul class="submenu">
-                        <li><a href="index.html#cabecera">Cabecera</a></li>
-                        <li><a href="index.html#cuerpo">Cuerpo</a></li>
-                        <li><a href="index.html#pie">Pie</a></li>
+                        <li><a href="index.html#estrellas">Productos estrella</a></li>
+                        <li><a href="index.html#productos">Productos</a></li>
+                        <li><a href="index.html#nosotros">La pastelería</a></li>
+                        <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+                        <li data-solo-admin hidden><a href="index.html#despensa">Despensa</a></li>
+                        <li><a href="index.html#preguntas">Preguntas frecuentes</a></li>
+                        <li><a href="index.html#contacto">Contacto</a></li>
                     </ul>
                 </li>
                 <li class="has-submenu">
-                    <a href="Marco_teorico.html">I.- Marco Teórico</a>
+                    <a href="Marco_teorico.html">Marco Teórico</a>
                     <ul class="submenu">
                         <li><a href="Marco_teorico.html#portada">Portada</a></li>
                         <li><a href="Marco_teorico.html#tabla-contenido">Tabla de Contenido</a></li>
@@ -38,7 +47,7 @@
                     </ul>
                 </li>
                 <li class="has-submenu">
-                    <a href="Análisis_estructurado.html">II.- Análisis Estructurado</a>
+                    <a href="Análisis_estructurado.html">Análisis Estructurado</a>
                     <ul class="submenu">
                         <li><a href="Análisis_estructurado.html#teoria-general">Teoría General</a></li>
                         <li><a href="Análisis_estructurado.html#declaracion">Declaración de Proporciones</a></li>
@@ -50,7 +59,7 @@
                     </ul>
                 </li>
                 <li class="has-submenu">
-                    <a href="Análisis_orientado_a_objetos.html">III.- Análisis Orientado a Objetos</a>
+                    <a href="Análisis_orientado_a_objetos.html">Análisis Orientado a Objetos</a>
                     <ul class="submenu">
                         <li><a href="Análisis_orientado_a_objetos.html#teoria-general">Teoría General</a></li>
                         <li><a href="Análisis_orientado_a_objetos.html#diagrama-general">Diagrama general</a></li>
@@ -59,34 +68,206 @@
             </ul>
         </nav>
     </aside>
+
     <main class="main-content">
 
         <header class="content-header">
             <div class="header-titles">
                 <h1>Pastelería Esmeralda</h1>
-                <p class="header-subtitle">Sistema de Gestión de Insumos</p>
+                <p class="header-intro">
+                    Controla harinas, mantequilla, chocolate y todo lo que sale del horno cada día,
+                    para que el sabor nunca dependa de la improvisación.
+                </p>
+                <div class="header-actions">
+                    <a class="btn btn-primario" href="#productos">Ver productos</a>
+                    <button type="button" class="btn btn-secundario" data-login>Iniciar sesión</button>
+                </div>
+            </div>
+            <div class="hero-collage">
+                <div class="media c1"><img src="producto/pcplano.jfif" alt="Descripción"></div>
+                <div class="media caramelo c2"><img src="producto/pan_integral.jfif" alt="Descripción"></div>
+                <div class="media vainilla c3"><img src="producto/Galletas_de_avena_y_pasas.jfif" alt="Descripción"></div>
             </div>
         </header>
 
-        <section id="cabecera" class="content-section">
-            <h2>Cabecera del proyecto central</h2>
-            <div class="vintage-divider"></div>
-            <p>....</p>
-            <br>
+        <div class="cinta" aria-hidden="true"><div class="cinta-pista"><span>Pan fresco ✿ Tortas ✿ Galletas ✿ Postres ✿ Croissants ✿ Macarons ✿ Tiramisú ✿ Cannoli ✿ Cumpleaños ✿ </span><span>Pan fresco ✿ Tortas ✿ Galletas ✿ Postres ✿ Croissants ✿ Macarons ✿ Tiramisú ✿ Cannoli ✿ Cumpleaños ✿ </span></div></div>
+
+        <section id="panel-cliente" class="content-section" hidden>
+            <h2>Mis pedidos</h2><div class="vintage-divider"></div>
+            <p>Sigue el estado de cada pedido y repítelo con un clic. Para armar uno nuevo, usa el botón «Mi pedido» de la esquina.</p>
+            <div id="mis-pedidos"></div>
+            <h3>Ofertas exclusivas para clientes</h3>
+            <div class="tarjetas">
+                <article class="tarjeta"><h3>10% de descuento</h3><p>Escribe el código <b>DULCE10</b> en tu pedido y se descuenta al instante.</p></article>
+                <article class="tarjeta"><h3>Tortas por encargo</h3><p>Reserva tu torta con anticipación y deja tu dedicatoria en la nota del pedido.</p></article>
+                <article class="tarjeta"><h3>Seguimiento</h3><p>Mira aquí si tu pedido está pendiente o ya fue entregado.</p></article>
+            </div>
         </section>
-        <section id="cuerpo" class="content-section">
-            <h2>Cuerpo del proyecto central</h2>
-            <div class="vintage-divider"></div>
-            <p>....</p>
-            <br>
+
+        <section id="panel-admin" class="content-section" hidden>
+            <h2>Panel de administración</h2><div class="vintage-divider"></div>
+            <div id="adm-resumen" class="kpis"></div>
+            <div class="admin-grid">
+                <div><h3>Insumos</h3><p id="tabla-aviso" class="sr-only" role="status" aria-live="polite"></p><div id="adm-insumos"></div>
+                    <form id="form-insumo" class="form-fila" aria-label="Agregar un insumo nuevo"><input name="n" aria-label="Nombre del insumo" placeholder="Nuevo insumo" required><input name="u" aria-label="Unidad de medida" placeholder="Unidad" required size="6"><input name="s" type="number" min="0" aria-label="Stock inicial" placeholder="Stock" required><input name="m" type="number" min="0" aria-label="Stock mínimo" placeholder="Mínimo" required><button class="btn btn-primario">Agregar</button></form></div>
+                <div><h3>Pedidos recibidos</h3><div id="adm-pedidos"></div><h3>Reposición sugerida</h3><div id="adm-reponer"></div><button type="button" class="btn btn-secundario" id="reset-demo">Restablecer datos de ejemplo</button></div>
+            </div>
         </section>
-        <section id="pie" class="content-section">
-            <h2>Pie del proyecto central</h2>
-            <div class="vintage-divider"></div>
-            <p>....</p>
-            <br>
+
+        <section id="estrellas" class="content-section banda-dorada banda-estrella">
+            <h2>Productos estrella</h2><div class="vintage-divider"></div>
+            <p>Los tres favoritos de la casa, destacados aquí con un 20% de descuento. Son los primeros que verás al entrar.</p>
+            <div class="estrellas-grid">
+                <article class="producto estrella" data-nombre="Torta de chocolate" data-precio="76">
+                    <span class="sello">-20%</span>
+                    <div class="media "><img src="producto/pastel_chocolate.jfif" alt="Descripción"></div>
+                    <div class="producto-info"><span class="etq-cat">★ Estrella · Tortas</span><h3>Torta de chocolate</h3><p>Tres capas de chocolate con ganache, la favorita de los cumpleaños.</p>
+                    <p class="precio"><s>Bs. 95.00</s> <b>Bs. 76.00</b></p>
+                    <button type="button" class="btn-pedir">Inicia sesión para pedir</button></div>
+                </article>
+                <article class="producto estrella" data-nombre="Macarons" data-precio="28.8">
+                    <span class="sello">-20%</span>
+                    <div class="media caramelo"><img src="producto/Macarons.jfif" alt="Descripción"></div>
+                    <div class="producto-info"><span class="etq-cat">★ Estrella · Repostería francesa</span><h3>Macarons</h3><p>Merengue de almendra con ganache, caja de 6 sabores.</p>
+                    <p class="precio"><s>Bs. 36.00</s> <b>Bs. 28.80</b></p>
+                    <button type="button" class="btn-pedir">Inicia sesión para pedir</button></div>
+                </article>
+                <article class="producto estrella" data-nombre="Tiramisú" data-precio="17.6">
+                    <span class="sello">-20%</span>
+                    <div class="media vainilla"><img src="producto/Tiramisú.jfif" alt="Descripción"></div>
+                    <div class="producto-info"><span class="etq-cat">★ Estrella · Repostería italiana</span><h3>Tiramisú</h3><p>Bizcocho, café y crema de mascarpone, hecho al momento.</p>
+                    <p class="precio"><s>Bs. 22.00</s> <b>Bs. 17.60</b></p>
+                    <button type="button" class="btn-pedir">Inicia sesión para pedir</button></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="productos" class="content-section banda-rosa">
+            <h2>Nuestros productos</h2><div class="vintage-divider"></div>
+            <p>De nuestro pan de cada día a la repostería francesa e italiana: todo se hornea con ingredientes controlados. Inicia sesión como cliente para armar tu pedido.</p>
+            <div class="filtros" role="group" aria-label="Filtrar el catálogo por categoría"><button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todo</button><button type="button" class="filtro" data-filtro="pan" aria-pressed="false">Panadería</button><button type="button" class="filtro" data-filtro="tor" aria-pressed="false">Tortas</button><button type="button" class="filtro" data-filtro="gal" aria-pressed="false">Galletas</button><button type="button" class="filtro" data-filtro="pos" aria-pressed="false">Postres</button><button type="button" class="filtro" data-filtro="fr" aria-pressed="false">Repostería francesa</button><button type="button" class="filtro" data-filtro="it" aria-pressed="false">Repostería italiana</button></div>
+            <p id="cat-resumen" class="sr-only" role="status" aria-live="polite"></p>
+            <div class="productos">
+                <article class="producto" data-cat="pan" data-nombre="Pan" data-precio="1.5"><div class="media "><img src="producto/pan.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Panadería</span><h3>Pan</h3><p>Crujiente, horneado cada mañana.</p><p class="precio">Bs. 1.50</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="pan" data-nombre="Pan integral" data-precio="2"><div class="media caramelo"><img src="producto/pan_integral.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Panadería</span><h3>Pan integral</h3><p>Con semillas, de miga suave y sabor profundo.</p><p class="precio">Bs. 2.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="pan" data-nombre="Marraqueta" data-precio="1"><div class="media "><img src="producto/marraqueta.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Panadería</span><h3>Marraqueta</h3><p>La clásica paceña: corteza crujiente y miga tierna.</p><p class="precio">Bs. 1.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="pan" data-nombre="Pan de molde" data-precio="18"><div class="media caramelo"><img src="producto/pan_de_molde.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Panadería</span><h3>Pan de molde</h3><p>Rebanado, suave, ideal para sándwiches y tostadas.</p><p class="precio">Bs. 18.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="pan" data-nombre="Salteña" data-precio="8"><div class="media caramelo"><img src="producto/salteña.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Panadería</span><h3>Salteña</h3><p>Jugosa, de horno, con su clásico jigote.</p><p class="precio">Bs. 8.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="pan" data-nombre="Cuñapé" data-precio="12"><div class="media "><img src="producto/cuñape.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Panadería</span><h3>Cuñapé</h3><p>Bolsa de panecillos de queso, tibios y esponjosos.</p><p class="precio">Bs. 12.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="tor" data-nombre="Torta de chocolate" data-precio="76"><div class="media "><img src="producto/pastel_chocolate.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Tortas</span><h3>Torta de chocolate</h3><p>Tres capas de chocolate con ganache.</p><p class="precio"><s>Bs. 95.00</s> <b>Bs. 76.00</b> <span class="chip-desc">-20%</span></p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="tor" data-nombre="Torta de zanahoria" data-precio="85"><div class="media "><img src="producto/pastel_zanahoria.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Tortas</span><h3>Torta de zanahoria</h3><p>Húmeda y especiada, con crema de queso.</p><p class="precio">Bs. 85.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="tor" data-nombre="Torta tres leches" data-precio="90"><div class="media caramelo"><img src="producto/pastel_tres_leches.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Tortas</span><h3>Torta tres leches</h3><p>Esponjosa, bañada en tres leches y crema.</p><p class="precio">Bs. 90.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="tor" data-nombre="Torta red velvet" data-precio="100"><div class="media vainilla"><img src="producto/torta_red_velvet.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Tortas</span><h3>Torta red velvet</h3><p>Bizcocho rojo aterciopelado con frosting de queso crema.</p><p class="precio">Bs. 100.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="tor" data-nombre="Torta personalizada" data-precio="120"><div class="media caramelo"><img src="producto/Torta_de_frutas.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Tortas</span><h3>Torta personalizada</h3><p>Para cumpleaños, con tu diseño y dedicatoria.</p><p class="precio">Bs. 120.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="gal" data-nombre="Galletas" data-precio="12"><div class="media caramelo"><img src="producto/galletas.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Galletas</span><h3>Galletas</h3><p>Docena de galletas de mantequilla.</p><p class="precio">Bs. 12.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="gal" data-nombre="Galletas de chispas de chocolate" data-precio="14"><div class="media "><img src="producto/Galletas_de_chispas_de_chocolate.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Galletas</span><h3>Galletas de chispas de chocolate</h3><p>Docena, doradas por fuera y suaves por dentro.</p><p class="precio">Bs. 14.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="gal" data-nombre="Galletas de avena y pasas" data-precio="12"><div class="media caramelo"><img src="producto/Galletas_de_avena_y_pasas.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Galletas</span><h3>Galletas de avena y pasas</h3><p>Docena, con avena integral y pasas.</p><p class="precio">Bs. 12.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="gal" data-nombre="Galletas decoradas" data-precio="20"><div class="media "><img src="producto/galletas_decoradas.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Galletas</span><h3>Galletas decoradas</h3><p>Docena, con glaseado de colores para regalar.</p><p class="precio">Bs. 20.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="pos" data-nombre="Brownie" data-precio="10"><div class="media "><img src="producto/Brownie.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Postres</span><h3>Brownie</h3><p>Húmedo, intenso y con nueces.</p><p class="precio">Bs. 10.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="pos" data-nombre="Cheesecake de frutilla" data-precio="20"><div class="media caramelo"><img src="producto/Cheesecake_de_frutilla.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Postres</span><h3>Cheesecake de frutilla</h3><p>Base de galleta, crema suave y salsa de frutilla.</p><p class="precio">Bs. 20.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="pos" data-nombre="Flan de caramelo" data-precio="12"><div class="media vainilla"><img src="producto/Flan_de_caramelo.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Postres</span><h3>Flan de caramelo</h3><p>Cremoso, con caramelo líquido por encima.</p><p class="precio">Bs. 12.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="pos" data-nombre="Alfajores" data-precio="16"><div class="media caramelo"><img src="producto/Alfajores.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Postres</span><h3>Alfajores</h3><p>De maicena con dulce de leche, 6 unidades.</p><p class="precio">Bs. 16.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="pos" data-nombre="Cupcakes" data-precio="10"><div class="media vainilla"><img src="producto/Cupcakes.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Postres</span><h3>Cupcakes</h3><p>Bizcocho de vainilla con crema de colores.</p><p class="precio">Bs. 10.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="fr" data-nombre="Croissant" data-precio="6"><div class="media "><img src="producto/Croissant.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Repostería francesa</span><h3>Croissant</h3><p>Hojaldre de mantequilla, dorado y crujiente.</p><p class="precio">Bs. 6.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="fr" data-nombre="Macarons" data-precio="28.8"><div class="media caramelo"><img src="producto/Macarons.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Repostería francesa</span><h3>Macarons</h3><p>Merengue de almendra con ganache, caja de 6.</p><p class="precio"><s>Bs. 36.00</s> <b>Bs. 28.80</b> <span class="chip-desc">-20%</span></p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="fr" data-nombre="Éclair de chocolate" data-precio="14"><div class="media vainilla"><img src="producto/Éclair_de_chocolate.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Repostería francesa</span><h3>Éclair de chocolate</h3><p>Masa choux con crema pastelera y glaseado.</p><p class="precio">Bs. 14.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="fr" data-nombre="Mille-feuille" data-precio="22"><div class="media "><img src="producto/Mille-feuille.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Repostería francesa</span><h3>Mille-feuille</h3><p>Hojaldre en capas con crema pastelera.</p><p class="precio">Bs. 22.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="fr" data-nombre="Crème brûlée" data-precio="18"><div class="media vainilla"><img src="producto/Crème_brûlée.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Repostería francesa</span><h3>Crème brûlée</h3><p>Crema de vainilla con costra de azúcar quemada.</p><p class="precio">Bs. 18.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="fr" data-nombre="Tarte Tatin" data-precio="20"><div class="media caramelo"><img src="producto/Tarte_Tatin.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Repostería francesa</span><h3>Tarte Tatin</h3><p>Tarta de manzana caramelizada, servida invertida.</p><p class="precio">Bs. 20.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="it" data-nombre="Tiramisú" data-precio="17.6"><div class="media vainilla"><img src="producto/Tiramisú.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Repostería italiana</span><h3>Tiramisú</h3><p>Bizcocho, café y crema de mascarpone.</p><p class="precio"><s>Bs. 22.00</s> <b>Bs. 17.60</b> <span class="chip-desc">-20%</span></p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="it" data-nombre="Cannoli" data-precio="16"><div class="media "><img src="producto/Cannoli.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Repostería italiana</span><h3>Cannoli</h3><p>Tubos crujientes rellenos de ricota dulce.</p><p class="precio">Bs. 16.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="it" data-nombre="Panna cotta" data-precio="16"><div class="media caramelo"><img src="producto/Panna_cotta.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Repostería italiana</span><h3>Panna cotta</h3><p>Crema de leche cuajada con salsa de frutilla.</p><p class="precio">Bs. 16.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+                <article class="producto" data-cat="it" data-nombre="Cornetto" data-precio="8"><div class="media "><img src="producto/Cornetto.jfif" alt="Descripción"></div><div class="producto-info"><span class="etq-cat">Repostería italiana</span><h3>Cornetto</h3><p>El croissant italiano, relleno de crema.</p><p class="precio">Bs. 8.00</p><button type="button" class="btn-pedir">Inicia sesión para pedir</button></div></article>
+            </div>
+        </section>
+
+        <section id="nosotros" class="content-section">
+            <h2>Sobre Pastelería Esmeralda</h2><div class="vintage-divider"></div>
+            <div class="dos-columnas">
+                <div>
+                    <p>Pastelería Esmeralda es una pastelería artesanal de La Paz que reúne el pan de todos los días, la repostería de siempre y las recetas clásicas de Francia e Italia. Desde la marraqueta y la salteña hasta los macarons, los croissants y el tiramisú, todo se elabora con ingredientes frescos y bien cuidados.</p>
+                    <p>Además de atender en tienda, puedes hacer tu pedido en línea: eliges tus productos, decides entre recojo en tienda o delivery y sigues el estado de tu pedido hasta que esté listo. También preparamos tortas por encargo para cumpleaños y celebraciones.</p>
+                    <ul class="valores"><li>Elaboración artesanal</li><li>Tortas por encargo</li><li>Pedidos en línea</li></ul>
+                </div>
+                <div class="media vainilla"><img src="producto/Tarte_Tatin.jfif" alt="Descripción"></div>
+            </div>
+        </section>
+
+        <section id="como-funciona" class="content-section">
+            <h2>Cómo funciona el sistema</h2><div class="vintage-divider"></div>
+            <ol class="pasos">
+                <li class="paso"><h3>Registra</h3><p>Cada insumo que llega se anota con su cantidad.</p></li>
+                <li class="paso"><h3>Controla</h3><p>El stock se compara con un mínimo para avisar a tiempo.</p></li>
+                <li class="paso"><h3>Produce</h3><p>Pan, tortas y postres salen con ingredientes al día.</p></li>
+                <li class="paso"><h3>Repone</h3><p>Lo que baja del mínimo se pide al proveedor.</p></li>
+            </ol>
+        </section>
+
+        <section id="despensa" class="content-section banda-oscura" hidden>
+            <h2>Estado de la despensa</h2><div class="vintage-divider"></div>
+            <p>Así está hoy el stock de nuestros insumos principales.</p>
+            <div id="despensa-lista" class="despensa"></div>
+        </section>
+
+        <section id="opiniones" class="content-section banda-rosa">
+            <h2>Lo que dicen nuestros clientes</h2><div class="vintage-divider"></div>
+            <div class="tarjetas opiniones">
+                <article class="tarjeta opinion">
+                    <span class="etq-destacado">★ Comentario destacado</span>
+                    <div class="estrellas" role="img" aria-label="Calificación: 5 de 5 estrellas">★★★★★</div>
+                    <p class="texto-op">"Los croissants y los macarons llegan siempre frescos. Mis clientes preguntan cada semana de dónde son."</p>
+                    <footer class="cliente">
+                        <!-- Reemplaza las iniciales por <img src="img/cliente.png" alt="Logo de Café Illimani"> -->
+                        <span class="logo-cliente c1">CI</span>
+                        <div><h3>Mariana Rojas</h3><small>Café Illimani</small></div>
+                    </footer>
+                </article>
+                <article class="tarjeta opinion">
+                    <span class="etq-destacado">★ Comentario destacado</span>
+                    <div class="estrellas" role="img" aria-label="Calificación: 4 de 5 estrellas">★★★★☆</div>
+                    <p class="texto-op">"Les encargamos la torta y los cannoli para una boda. Todo salió puntual y delicioso. Solo pediría más opciones sin gluten."</p>
+                    <footer class="cliente">
+                        <!-- Reemplaza las iniciales por <img src="img/cliente.png" alt="Logo de Eventos Sol Andino"> -->
+                        <span class="logo-cliente c2">ES</span>
+                        <div><h3>Rodrigo Mamani</h3><small>Eventos Sol Andino</small></div>
+                    </footer>
+                </article>
+                <article class="tarjeta opinion">
+                    <span class="etq-destacado">★ Comentario destacado</span>
+                    <div class="estrellas" role="img" aria-label="Calificación: 5 de 5 estrellas">★★★★★</div>
+                    <p class="texto-op">"El tiramisú es el favorito de nuestros huéspedes. Atención cercana y pedidos siempre completos."</p>
+                    <footer class="cliente">
+                        <!-- Reemplaza las iniciales por <img src="img/cliente.png" alt="Logo de Hotel Mirador"> -->
+                        <span class="logo-cliente c3">HM</span>
+                        <div><h3>Lucía Fernández</h3><small>Hotel Mirador</small></div>
+                    </footer>
+                </article>
+            </div>
+        </section>
+
+        <section id="preguntas" class="content-section">
+            <h2>Preguntas frecuentes</h2><div class="vintage-divider"></div>
+            <div class="faq">
+                <details><summary>¿Cómo hago un pedido?</summary><p>Inicia sesión como cliente, agrega productos desde el catálogo y confirma tu pedido.</p></details>
+                <details><summary>¿Qué puedo ver sin iniciar sesión?</summary><p>Como visitante puedes ver el catálogo, los horarios y los datos de contacto.</p></details>
+                <details><summary>¿Con cuánta anticipación debo pedir una torta?</summary><p>Respuesta aquí.</p></details>
+            </div>
+        </section>
+
+        <section id="contacto" class="content-section">
+            <h2>Visítanos</h2><div class="vintage-divider"></div>
+            <div class="tarjetas">
+                <article class="tarjeta"><h3>Horario</h3><p>Lunes a sábado, 7:00 a 20:00. Domingos, 8:00 a 14:00.</p></article>
+                <article class="tarjeta"><h3>Ubicación</h3><p>Dirección aquí, La Paz, Bolivia.</p></article>
+                <article class="tarjeta"><h3>Contacto</h3><p>Teléfono aquí · Correo aquí</p></article>
+            </div>
+        </section>
+
+        <section id="pie" class="content-section banda-dorada">
+            <h2>Nuestra promesa</h2><div class="vintage-divider"></div>
             <p class="quote-text">"La excelencia en la repostería comienza con un control riguroso y artesanal de cada ingrediente."</p>
         </section>
+
         <footer class="content-footer-section">
             <p>Pastelería Esmeralda — Sistema de Gestión de Insumos © 2026</p>
         </footer>
