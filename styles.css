@@ -529,6 +529,16 @@ a:focus-visible, button:focus-visible {
 .content-section th { background: var(--cafe); color: var(--oro-suave); padding: 10px 14px; text-align: left; }
 .content-section td { padding: 10px 14px; border-bottom: 1px solid var(--borde); }
 
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+
 /* ================================================================== */
 /* RESPONSIVE                                                         */
 /* ================================================================== */
