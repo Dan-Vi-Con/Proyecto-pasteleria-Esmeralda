@@ -5,25 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Análisis Orientado a Objetos - Pastelería Esmeralda</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+    <script src="imagenes.js"></script>
 </head>
 <body>
-
     <aside class="sidebar">
         <div class="sidebar-header">
-            <h2>Pastelería Esmeralda</h2>
+            <a class="marca" href="index.html">
+                <img src="Logo dulce de pastel y cupcake.png" alt="Logo de Pastelería Esmeralda">
+                <h2>Pastelería Esmeralda</h2>
+            </a>
         </div>
         <nav class="sidebar-nav">
             <ul>
                 <li class="has-submenu">
                     <a href="index.html">Inicio</a>
                     <ul class="submenu">
-                        <li><a href="index.html#cabecera">Cabecera</a></li>
-                        <li><a href="index.html#cuerpo">Cuerpo</a></li>
-                        <li><a href="index.html#pie">Pie</a></li>
+                        <li><a href="index.html#estrellas">Productos estrella</a></li>
+                        <li><a href="index.html#productos">Productos</a></li>
+                        <li><a href="index.html#nosotros">La pastelería</a></li>
+                        <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+                        <li data-solo-admin hidden><a href="index.html#despensa">Despensa</a></li>
+                        <li><a href="index.html#preguntas">Preguntas frecuentes</a></li>
+                        <li><a href="index.html#contacto">Contacto</a></li>
                     </ul>
                 </li>
                 <li class="has-submenu">
-                    <a href="Marco_teorico.html">I.- Marco Teórico</a>
+                    <a href="Marco_teorico.html">Marco Teórico</a>
                     <ul class="submenu">
                         <li><a href="Marco_teorico.html#portada">Portada</a></li>
                         <li><a href="Marco_teorico.html#tabla-contenido">Tabla de Contenido</a></li>
@@ -38,11 +46,11 @@
                     </ul>
                 </li>
                 <li class="has-submenu">
-                    <a href="Análisis_estructurado.html">II.- Análisis Estructurado</a>
+                    <a href="Análisis_estructurado.html">Análisis Estructurado</a>
                     <ul class="submenu">
                         <li><a href="Análisis_estructurado.html#teoria-general">Teoría General</a></li>
-                        <li><a href="Análisis_estructurado.html#declaracion">Declaración de Proporciones</a></li>
-                        <li><a href="Análisis_estructurado.html#contexto">Diagrama de Contexto</a></li>
+                        <li><a href="Análisis_estructurado.html#declaracion">Declaración de Propósitos</a></li>
+                        <li><a href="Análisis_estructurado.html#contexto">Modelo Ambiental</a></li>
                         <li><a href="Análisis_estructurado.html#acontecimientos">Lista de Acontecimientos</a></li>
                         <li><a href="Análisis_estructurado.html#nivel-0">Nivel 0</a></li>
                         <li><a href="Análisis_estructurado.html#nivel-1">Nivel 1</a></li>
@@ -50,57 +58,71 @@
                     </ul>
                 </li>
                 <li class="has-submenu">
-                    <a href="Análisis_orientado_a_objetos.html">III.- Análisis Orientado a Objetos</a>
+                    <a href="Análisis_orientado_a_objetos.html">Análisis Orientado a Objetos</a>
                     <ul class="submenu">
                         <li><a href="Análisis_orientado_a_objetos.html#teoria-general">Teoría General</a></li>
                         <li><a href="Análisis_orientado_a_objetos.html#diagrama-general">Diagrama general</a></li>
+                        <li><a href="Análisis_orientado_a_objetos.html#caso-uso-sistema">Caso-uso-sistema</a></li>
+                        <li><a href="Análisis_orientado_a_objetos.html#caso-uso-negocio">Caso-uso-negocio</a></li>
                     </ul>
                 </li>
-
                 <li class="has-submenu">
-                    <a href="Videos.html">IV.- Videos</a>
+                    <a href="Videos.html">Videos</a>
                     <ul class="submenu">
-                        <li><a href="Videos.html#video-analisis-estructurado">Video Análisis estructurado</a></li>
-                        <li><a href="Videos.html#video-orientado-obj">Video Análisis orientado a objetos</a></li>
+                        <li><a href="Videos.html#video-analisis-estructurado">Video análisis estructurado</a></li>
+                        <li><a href="Videos.html#video-orientado-obj">Video análisis orientado a objetos</a></li>
                     </ul>
                 </li>
-                
             </ul>
         </nav>
-
     </aside>
 
     <main class="main-content">
+
         <header class="content-header">
             <div class="header-titles">
-                <h1>Análisis orientado a objetos</h1>
+                <span class="header-etiqueta">Análisis del sistema</span>
+                <h1>Análisis Orientado a Objetos</h1>
                 <p class="header-subtitle">Sistema de Gestión de Insumos</p>
+                <p class="header-intro">Diagrama general y casos de uso de negocio y de sistema de Pastelería Esmeralda.</p>
+                <div class="header-actions">
+                    <a class="btn btn-primario" href="#diagrama-general">Empezar a leer</a>
+                    <a class="btn btn-secundario" href="index.html">Volver al inicio</a>
+                </div>
             </div>
+            <aside id="teoria-general" class="teoria" aria-labelledby="teoria-titulo">
+                <h2 id="teoria-titulo">Teoría General</h2><div class="vintage-divider"></div>
+                <p>El análisis orientado a objetos modela el sistema como un conjunto de objetos que reúnen datos y comportamiento, y muestra cómo se relacionan entre sí.</p>
+                <p style="margin-top:12px">En lugar de seguir el recorrido de los datos, identifica las cosas del negocio (insumos, lotes, recetas, proveedores), sus atributos y lo que pueden hacer, y las representa con diagramas UML como el diagrama general y los casos de uso.</p>
+            </aside>
         </header>
 
-        <section id="diagrama-general" class="content-section">
-            <h2>Diagrama general</h2>
-            <div class="vintage-divider"></div>
-            <div class="image-container">
-                <img src="images/diagrama_oo.png" alt="Diagrama general del sistema" class="responsive-img">
-            </div>
+        <section id="diagrama-general" class="content-section banda-rosa">
+            <h2>Diagrama general</h2><div class="vintage-divider"></div>
+            <figure class="figura">
+                <img src="images/diagrama_oo.png" alt="Diagrama general del sistema" loading="lazy">
+                <figcaption>Diagrama general del sistema</figcaption>
+            </figure>
         </section>
-        <section id="diagrama-general" class="content-section">
-            <h2>Caso de Uso de Sistema</h2>
-            <div class="vintage-divider"></div>
-            <div class="image-container">
-                <img src="images/caso_uso_sistema.png" alt="Caso de uso de sistema" class="responsive-img">
-            </div>
+
+        <section id="caso-uso-sistema" class="content-section">
+            <h2>Caso de Uso de Sistema</h2><div class="vintage-divider"></div>
+            <figure class="figura">
+                <img src="images/caso_uso_sistema.png" alt="Caso de uso de sistema" loading="lazy">
+                <figcaption>Caso de uso de sistema</figcaption>
+            </figure>
         </section>
-        <section id="diagrama-general" class="content-section">
-            <h2>Caso de Uso de Negocio</h2>
-            <div class="vintage-divider"></div>
-            <div class="image-container">
-                <img src="images/caso_uso_negocio.png" alt="Caso de uso de Negocio" class="responsive-img">
-            </div>
+
+        <section id="caso-uso-negocio" class="content-section banda-rosa">
+            <h2>Caso de Uso de Negocio</h2><div class="vintage-divider"></div>
+            <figure class="figura">
+                <img src="images/caso_uso_negocio.png" alt="Caso de uso de negocio" loading="lazy">
+                <figcaption>Caso de uso de negocio</figcaption>
+            </figure>
         </section>
+
         <footer class="content-footer-section">
-            <p>Pastelería Esmeralda — III.- Análisis Orientado a Objetos © 2026</p>
+            <p>Pastelería Esmeralda — Análisis Orientado a Objetos © 2026</p>
         </footer>
     </main>
 

@@ -1070,3 +1070,34 @@ dialog#carrito::backdrop { background:rgba(33,19,10,.55); backdrop-filter:blur(2
         }
         
 /*fin de analisis estructurado*/
+
+/*inicio del final*/
+.content-header:not(:has(> :nth-child(2))) { grid-template-columns: 1fr; }
+
+/* Tarjeta de Teoría General dentro del hero */
+.teoria { position: relative; z-index: 1; scroll-margin-top: calc(var(--alto-nav) + 20px); padding: 30px 32px 28px; background: var(--tarjeta); border: 1px solid var(--borde); border-top: 6px solid var(--fresa); border-radius: 22px; box-shadow: var(--sombra); }
+.teoria h2 { font: 700 1.75rem/1.2 var(--f-titulo); color: var(--titulo); }
+.teoria .vintage-divider { margin: 12px 0 16px; }
+.teoria p { font-size: 1rem; line-height: 1.75; color: var(--texto-suave); }
+
+/* Énfasis y figuras */
+.content-section p strong { color: var(--caramelo); }
+[data-theme="dark"] .content-section p strong { color: var(--miel); }
+.content-section > img, .image-container img { display: block; width: 100%; max-width: 100%; height: auto; margin: 24px auto 0; padding: 12px; background: #fff; border: 1px solid var(--borde); border-radius: 18px; box-shadow: var(--sombra); }
+.figura { max-width: 980px; margin: 28px auto 0; padding: 14px; text-align: center; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 20px; box-shadow: var(--sombra); }
+.figura img { display: block; width: 100%; max-height: 75vh; object-fit: contain; background: #fff; border-radius: 12px; }
+.figura figcaption { margin-top: 12px; font-size: .92rem; font-weight: 700; color: var(--texto-suave); }
+
+/* Marco Teórico: portada y tabla de contenido */
+#portada p { max-width: none; margin-inline: auto; text-align: center; }
+#portada ul li { display: inline-block; margin: 5px 4px; padding: 8px 18px; font-weight: 700; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 999px; }
+#tabla-contenido dl { max-width: 720px; }
+#tabla-contenido dt { margin-top: 22px; font: 700 1.2rem var(--f-titulo); color: var(--titulo); }
+#tabla-contenido dd { margin: 8px 0 0 22px; padding-left: 14px; line-height: 1.6; color: var(--texto-suave); border-left: 3px solid var(--miel); }
+
+/* Videos */
+.video-container { max-width: 960px; margin: 28px auto 0; padding: 12px; background: var(--cafe-2); border: 3px solid var(--oro); border-radius: 22px; box-shadow: var(--sombra); }
+.video-container iframe, .video-container video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+.video-pendiente { display: grid; place-items: center; aspect-ratio: 16 / 9; font: italic 1.3rem var(--f-titulo); color: var(--oro-suave); border: 2px dashed var(--oro); border-radius: 12px; }
+
+@media (max-width: 820px) { .teoria { padding: 24px 22px; } .video-container { padding: 8px; border-radius: 16px; } }

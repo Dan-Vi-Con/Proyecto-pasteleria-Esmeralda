@@ -3,28 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Videos - Pastelería Esmeralda</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+    <script src="imagenes.js"></script>
 </head>
 <body>
-
     <aside class="sidebar">
         <div class="sidebar-header">
-            <h2>Pastelería Esmeralda</h2>
+            <a class="marca" href="index.html">
+                <img src="Logo dulce de pastel y cupcake.png" alt="Logo de Pastelería Esmeralda">
+                <h2>Pastelería Esmeralda</h2>
+            </a>
         </div>
         <nav class="sidebar-nav">
             <ul>
                 <li class="has-submenu">
                     <a href="index.html">Inicio</a>
                     <ul class="submenu">
-                        <li><a href="index.html#cabecera">Cabecera</a></li>
-                        <li><a href="index.html#cuerpo">Cuerpo</a></li>
-                        <li><a href="index.html#pie">Pie</a></li>
+                        <li><a href="index.html#estrellas">Productos estrella</a></li>
+                        <li><a href="index.html#productos">Productos</a></li>
+                        <li><a href="index.html#nosotros">La pastelería</a></li>
+                        <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+                        <li data-solo-admin hidden><a href="index.html#despensa">Despensa</a></li>
+                        <li><a href="index.html#preguntas">Preguntas frecuentes</a></li>
+                        <li><a href="index.html#contacto">Contacto</a></li>
                     </ul>
                 </li>
                 <li class="has-submenu">
-                    <a href="Marco_teorico.html">I.- Marco Teórico</a>
+                    <a href="Marco_teorico.html">Marco Teórico</a>
                     <ul class="submenu">
                         <li><a href="Marco_teorico.html#portada">Portada</a></li>
                         <li><a href="Marco_teorico.html#tabla-contenido">Tabla de Contenido</a></li>
@@ -39,11 +46,11 @@
                     </ul>
                 </li>
                 <li class="has-submenu">
-                    <a href="Análisis_estructurado.html">II.- Análisis Estructurado</a>
+                    <a href="Análisis_estructurado.html">Análisis Estructurado</a>
                     <ul class="submenu">
                         <li><a href="Análisis_estructurado.html#teoria-general">Teoría General</a></li>
-                        <li><a href="Análisis_estructurado.html#declaracion">Declaración de Proporciones</a></li>
-                        <li><a href="Análisis_estructurado.html#contexto">Diagrama de Contexto</a></li>
+                        <li><a href="Análisis_estructurado.html#declaracion">Declaración de Propósitos</a></li>
+                        <li><a href="Análisis_estructurado.html#contexto">Modelo Ambiental</a></li>
                         <li><a href="Análisis_estructurado.html#acontecimientos">Lista de Acontecimientos</a></li>
                         <li><a href="Análisis_estructurado.html#nivel-0">Nivel 0</a></li>
                         <li><a href="Análisis_estructurado.html#nivel-1">Nivel 1</a></li>
@@ -51,63 +58,61 @@
                     </ul>
                 </li>
                 <li class="has-submenu">
-                    <a href="Análisis_orientado_a_objetos.html">III.- Análisis Orientado a Objetos</a>
+                    <a href="Análisis_orientado_a_objetos.html">Análisis Orientado a Objetos</a>
                     <ul class="submenu">
                         <li><a href="Análisis_orientado_a_objetos.html#teoria-general">Teoría General</a></li>
                         <li><a href="Análisis_orientado_a_objetos.html#diagrama-general">Diagrama general</a></li>
+                        <li><a href="Análisis_orientado_a_objetos.html#caso-uso-sistema">Caso-uso-sistema</a></li>
+                        <li><a href="Análisis_orientado_a_objetos.html#caso-uso-negocio">Caso-uso-negocio</a></li>
                     </ul>
                 </li>
-
                 <li class="has-submenu">
-                    <a href="Videos.html">IV.- Videos</a>
+                    <a href="Videos.html">Videos</a>
                     <ul class="submenu">
-                        <li><a href="Videos.html#video-analisis-estructurado">Video Análisis estructurado</a></li>
-                        <li><a href="Videos.html#video-orientado-obj">Video Análisis orientado a objetos</a></li>
+                        <li><a href="Videos.html#video-analisis-estructurado">Video análisis estructurado</a></li>
+                        <li><a href="Videos.html#video-orientado-obj">Video análisis orientado a objetos</a></li>
                     </ul>
                 </li>
-                
             </ul>
         </nav>
     </aside>
 
     <main class="main-content">
+
         <header class="content-header">
             <div class="header-titles">
+                <span class="header-etiqueta">Material audiovisual</span>
                 <h1>Videos</h1>
                 <p class="header-subtitle">Sistema de Gestión de Insumos</p>
+                <p class="header-intro">Mira el recorrido en video de cada enfoque de análisis aplicado a Pastelería Esmeralda.</p>
+                <div class="header-actions">
+                    <a class="btn btn-primario" href="#video-analisis-estructurado">Análisis estructurado</a>
+                    <a class="btn btn-secundario" href="#video-orientado-obj">Orientado a objetos</a>
+                </div>
             </div>
         </header>
 
         <section id="video-analisis-estructurado" class="content-section">
-            <h2>Video Análisis estructurado</h2>
-            <div class="vintage-divider"></div>
-            <p>Enfoque tradicional del análisis estructurado para el sistema de insumos de Pasteleria Esmeralda.</p>
+            <h2>Video Análisis estructurado</h2><div class="vintage-divider"></div>
+            <p>Enfoque tradicional del análisis estructurado para el sistema de insumos de Pastelería Esmeralda.</p>
             <div class="video-container">
-                <iframe 
-                    src="https://www.youtube.com/embed/Cu9h4v-txeA" 
-                    title="Análisis Estructurado" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                    referrerpolicy="strict-origin-when-cross-origin" 
-                    allowfullscreen>
-                </iframe>
+                <iframe src="https://www.youtube.com/embed/Cu9h4v-txeA" title="Análisis Estructurado" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
         </section>
 
-        <section id="video-orientado-obj" class="content-section">
-            <h2>Video Análisis orientado a objetos</h2>
-            <div class="vintage-divider"></div>
-            <p>Enfoque de análisis orientado a objetos para el sistema de insumos de Pasteleria Esmeralda.</p>
+        <section id="video-orientado-obj" class="content-section banda-rosa">
+            <h2>Video Análisis orientado a objetos</h2><div class="vintage-divider"></div>
+            <p>Enfoque de análisis orientado a objetos para el sistema de insumos de Pastelería Esmeralda.</p>
             <div class="video-container">
-                <!--<iframe>
-                </iframe>-->
+                <!-- Cuando tengas el video, reemplaza el div de abajo por el <iframe> de YouTube -->
+                <div class="video-pendiente">Video próximamente</div>
             </div>
         </section>
 
-
-        
         <footer class="content-footer-section">
-            <p>Pastelería Esmeralda — IV.- Videos © 2026</p>
+            <p>Pastelería Esmeralda — Videos © 2026</p>
         </footer>
     </main>
 
