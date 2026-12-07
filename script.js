@@ -383,3 +383,117 @@
   }, { passive: true });
   document.addEventListener("DOMContentLoaded", mover);
 })();
+/*nuevo*/
+
+/* ===== Aviso discreto al pasar el cursor (o el foco) por el menú principal ===== */
+(function () {
+  "use strict";
+
+  // Edita aquí los textos del aviso de cada página.
+  var AVISOS = {
+    "index.html": "Conoce Pastelería Esmeralda: productos estrella, catálogo completo, cómo funciona el sistema y cómo visitarnos.",
+    "Marco_teorico.html": "Antecedentes, planteamiento del problema, objetivos, método y planificación del proyecto.",
+    "Análisis_estructurado.html": "Teoría general: el sistema se descompone en procesos pequeños y se sigue cómo circulan los datos, del modelo ambiental a los diagramas por niveles.",
+    "Análisis_orientado_a_objetos.html": "Teoría general: el sistema se modela como objetos que reúnen datos y comportamiento, y se muestra cómo se relacionan en un diagrama general.",
+    "Videos.html": "Videos del proyecto: un recorrido en video por el análisis estructurado y otro por el análisis orientado a objetos."
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var nav = document.querySelector(".sidebar-nav");
+    if (!nav) return;
+
+    var mapa = {};
+    Object.keys(AVISOS).forEach(function (k) { mapa[k.normalize("NFC")] = AVISOS[k]; });
+
+    var css = document.createElement("style");
+    css.textContent =
+      ".aviso-menu{position:fixed;left:22px;bottom:22px;z-index:250;max-width:min(340px,calc(100vw - 44px));padding:12px 18px 14px;color:#fdf3d3;background:var(--cafe-2,#21130a);border:2px solid var(--miel,#e9b949);border-left-width:6px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.35);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease}" +
+      ".aviso-menu.visible{opacity:1;transform:translateY(0)}" +
+      ".aviso-menu strong{display:block;margin-bottom:4px;font:700 1.05rem var(--f-titulo,Georgia,serif);color:var(--oro-suave,#e6c575)}" +
+      ".aviso-menu span{display:block;font:500 .9rem/1.5 var(--f-texto,Arial,sans-serif)}" +
+      "@media (prefers-reduced-motion:reduce){.aviso-menu{transition:none;transform:none}}";
+    document.head.appendChild(css);
+
+    var aviso = document.createElement("div");
+    aviso.className = "aviso-menu";
+    aviso.setAttribute("role", "status");
+    aviso.setAttribute("aria-live", "polite");
+    aviso.setAttribute("aria-hidden", "true");
+    aviso.innerHTML = "<strong></strong><span></span>";
+    document.body.appendChild(aviso);
+    var titulo = aviso.querySelector("strong"), texto = aviso.querySelector("span");
+
+    var tMostrar = null;
+    function mostrar(enlace) {
+      var href = (enlace.getAttribute("href") || "").split("#")[0].normalize("NFC");
+      var msg = mapa[href];
+      if (!msg) return;
+      clearTimeout(tMostrar);
+      tMostrar = setTimeout(function () {
+        titulo.textContent = enlace.textContent.trim();
+        texto.textContent = msg;
+        aviso.setAttribute("aria-hidden", "false");
+        aviso.classList.add("visible");
+      }, 180);
+    }
+    function ocultar() {
+      clearTimeout(tMostrar);
+      aviso.classList.remove("visible");
+      aviso.setAttribute("aria-hidden", "true");
+    }
+
+    // El aviso sigue visible mientras recorres el submenú y se va al salir del elemento.
+    nav.querySelectorAll(":scope > ul > li").forEach(function (li) {
+      var enlace = li.querySelector(":scope > a");
+      if (!enlace) return;
+      li.addEventListener("mouseenter", function () { mostrar(enlace); });
+      li.addEventListener("mouseleave", ocultar);
+      li.addEventListener("focusin", function () { mostrar(enlace); });
+      li.addEventListener("focusout", function (e) { if (!li.contains(e.relatedTarget)) ocultar(); });
+      enlace.addEventListener("click", ocultar);
+    });
+  });
+})();
+
+/* ===== Botón «Ver productos» (index): música en bucle, se detiene al volver a pulsarlo ===== */
+(function () {
+  "use strict";
+
+  var RUTA_CANCION = "ver_sound.mpeg"; // ← pon aquí la ruta de tu canción
+  var VOLUMEN = 0.6;                        // de 0 a 1
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var boton = document.querySelector('.header-actions a[href="#productos"]');
+    if (!boton) return; // en las demás páginas no hace nada
+
+    var audio = new Audio(RUTA_CANCION);
+    audio.loop = true;
+    audio.volume = VOLUMEN;
+    audio.preload = "none";
+
+    var textoBase = boton.textContent.trim();
+    boton.setAttribute("aria-pressed", "false");
+
+    function marcar(sonando) {
+      boton.setAttribute("aria-pressed", sonando ? "true" : "false");
+      boton.textContent = sonando ? textoBase + " ♪" : textoBase;
+      boton.title = sonando ? "Pulsa de nuevo para detener la música" : "";
+    }
+
+    // El enlace sigue llevando a #productos; aquí solo se alterna la música.
+    boton.addEventListener("click", function () {
+      if (audio.paused) {
+        audio.play().then(function () { marcar(true); }).catch(function () {
+          marcar(false);
+          console.warn("No se pudo reproducir la canción. Revisa la ruta: " + RUTA_CANCION);
+        });
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+        marcar(false);
+      }
+    });
+
+    window.addEventListener("pagehide", function () { audio.pause(); });
+  });
+})();
