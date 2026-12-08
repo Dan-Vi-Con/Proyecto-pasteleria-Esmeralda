@@ -8,25 +8,67 @@
     <script src="script.js"></script>
     <script src="imagenes.js"></script>
     <style>
-        /* Solo lo propio de esta página; el resto sale de styles.css */
-        .content-header { grid-template-columns: 1fr; }
-        #portada { text-align: center; }
-        #portada p { max-width: none; margin-inline: auto; text-align: center; }
-        #portada .valores { justify-content: center; margin-top: 16px; }
-        .toc { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin: 18px 0 28px; counter-reset: t; }
-        .toc a { display: flex; align-items: center; gap: 14px; padding: 14px 18px; font-weight: 700; color: var(--texto); text-decoration: none; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; transition: transform .2s, box-shadow .2s, border-color .2s; }
-        .toc a::before { counter-increment: t; content: counter(t); flex-shrink: 0; width: 34px; height: 34px; display: grid; place-items: center; font: 700 1rem var(--f-titulo); color: #fff; background: var(--fresa); border-radius: 50%; }
+        /* Solo lo propio de esta página; el resto sale de styles.css.
+           Idea: títulos al centro, texto justificado a todo el ancho y poco margen sobrante. */
+
+        /* Hero compacto y centrado */
+        .content-header { grid-template-columns: 1fr; padding: 38px 44px; margin-bottom: 28px; text-align: left; }
+        .header-intro { max-width: 62ch; margin: 0 0 22px; }
+        .header-actions, .valores, .vintage-divider { justify-content: flex-start; }
+
+        /* Secciones: menos relleno, texto a todo el ancho */
+        .content-section { padding: 34px 38px; margin-bottom: 22px; }
+        .content-section h2 { text-align: left; font-size: 1.9rem; }
+        .vintage-divider { margin: 10px 0 20px; }
+        .content-section p { max-width: none; font-size: 1.03rem; line-height: 1.7; text-align: justify; hyphens: auto; }
+        .content-section p + p { margin-top: 12px !important; }
+        .content-section h3 { text-align: center; }
+        .sub { margin-top: 26px !important; margin-bottom: 14px !important; }
+        .content-section p.sub, .content-section h3.sub, #tabla-contenido > h3 { text-align: left; }
+        .content-section p.sub { font-family: var(--f-titulo); font-size: 1.2rem; font-weight: 700; color: var(--titulo); }
+
+        /* Rejillas que llenan el ancho (sin huecos ni filas sueltas) */
+        .tarjetas, .pasos, .toc { display: grid; gap: 16px; margin-top: 0; }
+        .tarjetas { grid-template-columns: repeat(2, 1fr); }
+        .tarjetas:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+        .tarjetas > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; }
+        .tarjetas:has(> :nth-child(3):last-child) > :last-child { grid-column: auto; }
+        .tarjeta { padding: 20px 22px 22px; }
+        .tarjeta h3 { margin: 0 0 8px; font-size: 1.2rem; text-align: center; }
+        .tarjeta h3 small { display: block; margin-top: 2px; font: 600 .78rem var(--f-texto); color: var(--texto-suave); }
+        .content-section .tarjeta p, .content-section .paso p { font-size: .96rem; line-height: 1.6; text-align: left; }
+
+        .pasos { grid-template-columns: repeat(6, 1fr); gap: 26px 16px; padding-top: 12px; counter-reset: p; }
+        .paso { grid-column: span 2; padding: 44px 18px 18px; }
+        .paso:nth-last-child(-n+2):nth-child(n+4) { grid-column: span 3; }
+        .paso::before { left: 50%; transform: translateX(-50%); }
+        .paso h3 { text-align: center; font-size: 1.15rem; }
+        .paso .fecha { display: table; margin: 0 auto 8px; }
+
+        .toc { list-style: none; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 6px 0 0; counter-reset: t; }
+        .toc a { display: flex; align-items: center; gap: 12px; height: 100%; padding: 12px 16px; font-weight: 700; color: var(--texto); text-decoration: none; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+        .toc a::before { counter-increment: t; content: counter(t); flex-shrink: 0; width: 32px; height: 32px; display: grid; place-items: center; font: 700 .95rem var(--f-titulo); color: #fff; background: var(--fresa); border-radius: 50%; }
         .toc a:hover { transform: translateY(-3px); border-color: var(--fresa); box-shadow: var(--sombra); }
-        .destacado { margin-top: 22px; padding: 26px 30px; background: var(--tarjeta); border: 1px solid var(--borde); border-left: 6px solid var(--fresa); border-radius: 18px; box-shadow: var(--sombra); }
-        .destacado p { margin-top: 12px; font: italic 500 1.2rem/1.7 var(--f-titulo); color: var(--texto); }
-        .sub { margin-top: 34px !important; }
-        .fecha { display: inline-block; margin-bottom: 8px; padding: 2px 12px; font-size: .8rem; font-weight: 800; color: var(--cafe); background: var(--miel); border-radius: 99px; }
-        .figura { max-width: 980px; margin: 28px auto 0; padding: 14px; text-align: center; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 20px; box-shadow: var(--sombra); }
-        .figura img { display: block; width: 100%; height: auto; padding: 10px; background: #fff; border-radius: 12px; }
-        .figura figcaption { margin-top: 12px; font-size: .92rem; font-weight: 700; color: var(--texto-suave); }
+
+        .destacado { margin: 4px 0 0; padding: 20px 26px 22px; background: var(--tarjeta); border: 1px solid var(--borde); border-top: 6px solid var(--fresa); border-radius: 18px; box-shadow: var(--sombra); text-align: left; }
+        .content-section .destacado p { margin-top: 10px; font: italic 500 1.15rem/1.65 var(--f-titulo); color: var(--texto); text-align: left; hyphens: none; }
+        .fecha { padding: 2px 12px; font-size: .78rem; font-weight: 800; color: var(--cafe); background: var(--miel); border-radius: 99px; }
+
+        .figura { max-width: 980px; margin: 0 auto; padding: 12px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; box-shadow: var(--sombra); text-align: center; }
+        .figura img { display: block; width: 100%; height: auto; padding: 8px; background: #fff; border-radius: 12px; }
+        .figura figcaption { margin-top: 10px; font-size: .9rem; font-weight: 700; color: var(--texto-suave); }
         .content-section p strong { color: var(--caramelo); }
         [data-theme="dark"] .content-section p strong { color: var(--miel); }
         .banda-oscura p strong { color: var(--oro-suave); }
+
+        @media (max-width: 900px) {
+            .tarjetas, .tarjetas:has(> :nth-child(3):last-child), .pasos { grid-template-columns: 1fr; }
+            .paso, .paso:nth-last-child(-n+2):nth-child(n+4) { grid-column: auto; }
+            .tarjetas > :last-child:nth-child(odd):not(:first-child) { grid-column: auto; }
+            .content-section { padding: 26px 20px; }
+            .content-header { padding: 30px 22px; }
+            .content-section p { text-align: left; }
+        }
     </style>
 </head>
 <body>
@@ -114,7 +156,7 @@
         </header>
 
         <section id="portada" class="content-section banda-dorada">
-            <h2>Integrantes del equipo:</h2><div class="vintage-divider" style="justify-content:center"></div>
+            <h2>Integrantes del equipo</h2><div class="vintage-divider"></div>
             <ul class="valores">
                 <li>Cordova Torrico Lizbeth Rita</li>
                 <li>Cuba Mamani Aleyssa Samantha</li>

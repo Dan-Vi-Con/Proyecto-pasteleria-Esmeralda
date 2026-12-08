@@ -7,6 +7,18 @@
     <link rel="stylesheet" href="styles.css">
     <script src="script.js"></script>
     <script src="imagenes.js"></script>
+    <style>
+        /* Solo lo propio de esta página; el resto sale de styles.css */
+        #video-analisis-estructurado, #video-orientado-obj { text-align: center; }
+        #video-analisis-estructurado .vintage-divider, #video-orientado-obj .vintage-divider { justify-content: center; }
+        #video-analisis-estructurado p, #video-orientado-obj p { max-width: 62ch; margin-inline: auto; text-align: center; }
+
+        .video-container { width: 100%; max-width: 960px; margin: 30px auto 0; padding: 12px; background: var(--cafe-2); border: 3px solid var(--oro); border-radius: 22px; box-shadow: var(--sombra); }
+        .video-container iframe, .video-container video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+        .video-pendiente { display: grid; place-items: center; aspect-ratio: 16 / 9; font: italic 1.3rem var(--f-titulo); color: var(--oro-suave); border: 2px dashed var(--oro); border-radius: 12px; }
+
+        @media (max-width: 820px) { .video-container { padding: 8px; border-radius: 16px; } }
+    </style>
 </head>
 <body>
     <aside class="sidebar">
@@ -62,8 +74,6 @@
                     <ul class="submenu">
                         <li><a href="Análisis_orientado_a_objetos.html#teoria-general">Teoría General</a></li>
                         <li><a href="Análisis_orientado_a_objetos.html#diagrama-general">Diagrama general</a></li>
-                        <li><a href="Análisis_orientado_a_objetos.html#caso-uso-sistema">Caso-uso-sistema</a></li>
-                        <li><a href="Análisis_orientado_a_objetos.html#caso-uso-negocio">Caso-uso-negocio</a></li>
                     </ul>
                 </li>
                 <li class="has-submenu">
